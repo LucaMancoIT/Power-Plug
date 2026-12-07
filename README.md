@@ -18,7 +18,8 @@ Power Plug runs quietly in the background and is designed to use very little mem
 ## Status
 
 Phase 0 and Phase 1 are done: core, module host, tray host, Awake, Always On Top, Light Switch,
-Apps Center, Fast Boot and Autostart. See the [roadmap](docs/ROADMAP.md) for what comes next.
+Apps Center, Fast Boot and Autostart. Phase 2 is in progress: the first version of Quick Search is in place
+(see below). See the [roadmap](docs/ROADMAP.md) for what comes next.
 
 ## Build and test (Windows, .NET 8 SDK)
 
@@ -94,6 +95,31 @@ Module `light-switch` (switch it on in the tray menu). It changes between the li
 Times use the format `HH:mm`. Schedules that cross midnight work too (for example light from 22:00, dark from 06:00).
 The times are re-read on every check; the module itself is switched on or off in the tray menu.
 
+### Quick Search
+
+Module `quick-search` (switch it on in the tray menu; it is off by default). Press the shortcut (default `Alt+Space`),
+type a few letters and press Enter to start an app, file or folder. Up/Down choose, Esc closes.
+
+```json
+"QuickSearch": {
+  "Hotkey": "Alt+Space",
+  "Folders": [ "C:\\Users\\me\\Desktop", "D:\\Projects" ],
+  "IncludeStartMenu": true,
+  "MaxIndexedFiles": 20000,
+  "MaxResults": 8
+}
+```
+
+- `Hotkey`: for example `Alt+Space`, `Ctrl+Alt+K`, `Win+F12`. At least one of Ctrl, Alt, Shift, Win is required.
+  If another program (for example PowerToys Run) already uses the shortcut, the module reports that and stays off;
+  choose a different shortcut.
+- `Folders`: what is searched. Empty = Desktop, Documents and Downloads.
+- The index is kept in memory (about 300 bytes per entry), which is why `MaxIndexedFiles` exists. Shallow folders
+  are scanned first. It is built in the background when the module starts and refreshed when the window opens
+  and the last scan is older than 5 minutes. Switching the module off frees it.
+- Matching is fuzzy (`pwr` finds PowerPoint) and every word you type must match: `report 2024` finds `Report 2024.pdf`.
+- Not included yet: Microsoft Store apps, file contents, the NTFS change journal and a persistent (SQLite) index.
+
 ## Project layout
 
 ```
@@ -102,6 +128,7 @@ src/
   PowerPlug.Modules.Awake/         Keep the PC awake
   PowerPlug.Modules.AlwaysOnTop/   Keep a window on top (Win+Ctrl+T)
   PowerPlug.Modules.LightSwitch/   Light/dark theme by time of day
+  PowerPlug.Modules.QuickSearch/   Quick search (shortcut, index, search window logic)
   PowerPlug.App/                   The tray program (Windows only)
 tests/
   PowerPlug.Tests/                 Automatic tests

@@ -6,7 +6,7 @@ The work is split into phases. Each phase delivers a usable set of tools.
 |---|---|---|
 | 0 | Solution scaffold, tray host, hotkey service, settings, module interface, CI (Windows runner) | Done |
 | 1 | Tray menu, Apps Center, Fast Boot, Awake, Always On Top, Light Switch, Autostart | Done |
-| 2 | Quick search (global shortcut) including the file indexer | Next |
+| 2 | Quick search (global shortcut) including the file indexer | In progress: first version (in-memory index of Start menu apps and folders, fuzzy ranking, search window). Open: Store apps, NTFS change journal, SQLite index, PowerToys Run / Command Palette features |
 | 3 | FancyZones, Workspaces, remote window compatibility | Planned |
 | 4 | Files: PowerRename, Image Resizer, File Locksmith, file conversion, Peek, New+ | Planned |
 | 5 | Input: Keyboard Manager, Mouse Utilities, Quick Accent | Planned |

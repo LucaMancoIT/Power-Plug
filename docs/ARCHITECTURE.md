@@ -62,9 +62,14 @@ Tests use fake versions, so all logic can be tested on any computer.
 4. **Tray and Apps Center** (done, editor planned) - the tray icon is the entry point; the Apps Center starts
    your own apps, batch files and scripts. Note: Windows does not allow forcing an icon to stay visible;
    the user turns this on once in the taskbar settings.
-5. **Quick search** (planned) - background indexer (NTFS change journal for files, Start menu for apps),
-   SQLite full-text search, fuzzy ranking, overlay window. Alt+Space is the Windows window-menu shortcut,
-   so the hotkey is configurable.
+5. **Quick search** (first version done) - target design: background indexer (NTFS change journal for files,
+   Start menu for apps), SQLite full-text search, fuzzy ranking, overlay window. Alt+Space is the Windows
+   window-menu shortcut, so the hotkey is configurable.
+   Implemented so far: `ISearchSource` (Start menu, folders scanned level by level), an in-memory `SearchIndex`
+   that is swapped as a whole after each scan, `FuzzyMatcher` ranking, `QuickSearchModule` (shortcut, background
+   scan at lowered priority, refresh after 5 minutes) and a borderless `SearchForm` that exists only while open.
+   The scan runs inside the host process for now; it moves to its own low-priority process together with the
+   SQLite index.
 6. **Personalization** (planned) - online wallpaper library, animated wallpapers (window behind the desktop
    icons, video/GIF/WebView2) and desktop widgets.
 

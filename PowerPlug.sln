@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -14,6 +14,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerPlug.App", "src\PowerPlug.App\PowerPlug.App.csproj", "{BCCD55A5-BF57-590A-8621-6F8D006A9196}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerPlug.Tests", "tests\PowerPlug.Tests\PowerPlug.Tests.csproj", "{8A65C3BB-E731-5502-A796-CBE6E936F605}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DCA84766-0A61-4951-AEDD-F6E235E5DFD7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PowerPlug.Modules.QuickSearch", "src\PowerPlug.Modules.QuickSearch\PowerPlug.Modules.QuickSearch.csproj", "{0206E211-489C-4B25-8107-9527FDFA9643}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,5 +49,12 @@ Global
 		{8A65C3BB-E731-5502-A796-CBE6E936F605}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8A65C3BB-E731-5502-A796-CBE6E936F605}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8A65C3BB-E731-5502-A796-CBE6E936F605}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0206E211-489C-4B25-8107-9527FDFA9643}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0206E211-489C-4B25-8107-9527FDFA9643}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0206E211-489C-4B25-8107-9527FDFA9643}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0206E211-489C-4B25-8107-9527FDFA9643}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0206E211-489C-4B25-8107-9527FDFA9643} = {DCA84766-0A61-4951-AEDD-F6E235E5DFD7}
 	EndGlobalSection
 EndGlobal

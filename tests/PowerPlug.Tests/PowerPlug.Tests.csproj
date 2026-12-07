@@ -13,5 +13,6 @@
     <ProjectReference Include="..\..\src\PowerPlug.Modules.Awake\PowerPlug.Modules.Awake.csproj" />
     <ProjectReference Include="..\..\src\PowerPlug.Modules.AlwaysOnTop\PowerPlug.Modules.AlwaysOnTop.csproj" />
     <ProjectReference Include="..\..\src\PowerPlug.Modules.LightSwitch\PowerPlug.Modules.LightSwitch.csproj" />
+    <ProjectReference Include="..\..\src\PowerPlug.Modules.QuickSearch\PowerPlug.Modules.QuickSearch.csproj" />
   </ItemGroup>
 </Project>

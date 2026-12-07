@@ -8,6 +8,7 @@ using PowerPlug.Core.Settings;
 using PowerPlug.Modules.AlwaysOnTop;
 using PowerPlug.Modules.Awake;
 using PowerPlug.Modules.LightSwitch;
+using PowerPlug.Modules.QuickSearch;
 
 namespace PowerPlug.App;
 
@@ -55,6 +56,7 @@ internal sealed class TrayContext : ApplicationContext
     private readonly JsonSettingsStore<AppSettings> _store;    // reads/writes settings.json
     private readonly AppSettings _settings;
     private readonly IProcessLauncher _launcher = new ProcessLauncher();
+    private readonly WinSearchUi _searchUi = new();            // the quick search window (only exists while open)
     private readonly string _dataDir;
     private readonly ILog _log;
     private readonly ToolStripMenuItem _fastBootStatus = new("Fast Boot: not run yet") { Enabled = false };
@@ -75,6 +77,8 @@ internal sealed class TrayContext : ApplicationContext
             () => new AlwaysOnTopModule(new WindowsWindowApi())));
         _host.Register(new ModuleDescriptor(LightSwitchModule.Id, "Light Switch (light/dark theme by time of day)",
             () => new LightSwitchModule(new WindowsThemeApi(), () => _store.Load().LightSwitch)));
+        _host.Register(new ModuleDescriptor(QuickSearchModule.Id, $"Quick Search ({_settings.QuickSearch.Hotkey})",
+            () => new QuickSearchModule(_searchUi, _launcher, () => _store.Load().QuickSearch)));
 
         _tray = new NotifyIcon
         {
@@ -233,6 +237,7 @@ internal sealed class TrayContext : ApplicationContext
     {
         _tray.Visible = false;
         await _host.DisposeAsync();
+        _searchUi.Dispose();
         _hotkeys.Dispose();
         _tray.Dispose();
         ExitThread();
